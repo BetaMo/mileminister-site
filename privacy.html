@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#11213a" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>隱私政策 Privacy Policy — 環球總里 MileMinister</title>
+    <style>
+      :root {
+        --bg: #edf1f6;
+        --surface: #ffffff;
+        --text: #0d1526;
+        --dim: #45536a;
+        --border: #d0dae6;
+        --accent: #11213a;
+        --gold: #c99b3b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1120;
+          --surface: #131e33;
+          --text: #f2f5fa;
+          --dim: #aeb9cb;
+          --border: #273752;
+          --accent: #e5c375;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand img {
+        width: 56px;
+        height: 56px;
+        border-radius: 22%;
+        box-shadow: 0 6px 16px rgba(13, 21, 38, 0.25);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        line-height: 1.25;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 0.85rem;
+        color: var(--dim);
+      }
+      .lang-switch {
+        display: flex;
+        gap: 8px;
+      }
+      .lang-switch button {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .lang-switch button[aria-pressed="true"] {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
+      .card {
+        margin-top: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px 22px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+      }
+      p { margin: 0 0 10px; font-size: 0.94rem; }
+      p:last-child { margin-bottom: 0; }
+      .meta {
+        margin-top: 16px;
+        font-size: 0.88rem;
+        color: var(--dim);
+      }
+      a { color: var(--accent); font-weight: 600; }
+      footer {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--dim);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <img src="./icon-192.png" alt="環球總里 MileMinister" width="56" height="56" />
+          <div>
+            <h1>環球總里 · MileMinister</h1>
+            <p>航線地圖與里數攻略 · Route Map &amp; Miles Guide</p>
+          </div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="btn-zh" aria-pressed="true">繁體中文</button>
+          <button type="button" id="btn-en" aria-pressed="false">English</button>
+        </div>
+      </header>
+
+      <!-- Traditional Chinese (zh-HK) -->
+      <article id="policy-zh">
+        <p class="meta">隱私政策 · 最後更新日期：2026 年 12 月 25 日</p>
+
+        <section class="card">
+          <h2>1. 存喺你部裝置嘅資料（零雲端個人資料收集）</h2>
+          <p>
+            <strong>環球總里（MileMinister）</strong>不會建立用戶帳戶，亦不會向任何外部伺服器收集或上傳你的個人身份資料。
+          </p>
+          <p>
+            以下資料只儲存喺你部裝置嘅本地儲存（localStorage）：我的里數（你填寫嘅里程計劃、餘額同到期日）、我的行程（行程同航班記錄）、已儲存嘅環球票路徑、喜好設定（國家及城市、偏好里程計劃）、數據錯誤回報、語言同外觀背景選擇、最近搜尋嘅起訖地點、以及使用須知確認記錄。
+          </p>
+          <p>刪除本 app 或清除裝置／瀏覽器數據，上述本地資料就會一併刪除，無法復原。</p>
+        </section>
+
+        <section class="card">
+          <h2>2. 我的行程與通知提醒</h2>
+          <p>
+            「我的行程」內填寫嘅所有航班及日期只存於你部裝置本地，不會自動讀取你的電郵、日曆或聯絡人。你可以隨時於 app 內編輯或刪除任何行程。
+          </p>
+          <p>
+            里數到期提醒、行程開始前提醒及「里數攻略」新優惠通知均由你自行開關，通知設定及已讀優惠清單只儲存於你的裝置本地，不會進行背景追蹤。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>3. 絕不索取帳戶密碼</h2>
+          <p>
+            本 app 絕不會要求你輸入任何航空公司、里程計劃、銀行或信用卡帳戶密碼，亦不會代你登入或操作帳戶。請勿在「數據錯誤回報」內填寫姓名、帳戶號碼或任何個人私密資料。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>4. 內置離線地圖</h2>
+          <p>
+            地圖底圖及主要城市標籤已完全內置於本 app（基於 Natural Earth 公有領域地理數據），載入地圖時不會向任何外部地圖圖磚伺服器發出請求，亦不會追蹤你的 GPS 實時位置。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>5. 合作推廣連結與廣告</h2>
+          <p>
+            「里數攻略」及「我的行程」內部分外部連結可能為合作推廣（聯盟）連結，頁面均會清楚標示。點擊外部連結前往銀行、航空公司或旅遊夥伴網站時，本 app 不會向合作夥伴傳送你的個人資料；第三方網站之條款及私隱政策由該供應商獨立負責。
+          </p>
+          <p>
+            本 app 現行版本預設不啟用廣告追蹤。日後如於非地圖頁面啟用廣告服務，本 app 將嚴格遵守 Apple App Tracking Transparency（ATT）及 Google Play 數據安全規範，並提供清晰選擇。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>6. 數據來源、商標與開源授權</h2>
+          <p>
+            航線營運公司資料由本 app 自行整理；直航航線對、機場目錄及城市譯名部分引用 WhatFliesWhere 及 GeoNames（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>），美國國內線補充數據來自美國運輸部 BTS（公有領域）。
+          </p>
+          <p>
+            本 app 為獨立第三方資訊工具，與任何航空公司、航空聯盟、里程計劃或發卡銀行並無隸屬、贊助或官方認可關係；所有名稱及商標均屬各自擁有者所有。信用卡與里數內容僅供參考，不構成財務建議（借定唔借？還得到先好借！）。
+          </p>
+          <p>
+            開源軟件：MapLibre GL JS（BSD-3-Clause）、React / React DOM / TanStack Query / Recharts / Zod（MIT）、Drizzle ORM（Apache-2.0）、topojson-client / world-atlas（ISC）。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>7. 聯絡我們</h2>
+          <p>
+            如對本隱私政策或數據準確性有任何查詢，請瀏覽 <a href="./index.html">支援頁面</a> 或透過 GitHub Issues 聯絡開發團隊。
+          </p>
+        </section>
+      </article>
+
+      <!-- English -->
+      <article id="policy-en" hidden>
+        <p class="meta">Privacy Policy · Last updated: December 25, 2026</p>
+
+        <section class="card">
+          <h2>1. On-Device Data Only (Zero Personal Data Collection)</h2>
+          <p>
+            <strong>MileMinister (環球總里)</strong> requires no user account and does not collect, sell, or upload your personal information to any external server.
+          </p>
+          <p>
+            All personal entries stay exclusively in your device's local storage (<code>localStorage</code>): My Miles (programmes, balances, expiry dates), My Trips (trips and flights), saved round-the-world paths, preferences (country/city and preferred programmes), data error reports, interface language and theme, recent origin/destination searches, and usage-notice acknowledgement.
+          </p>
+          <p>Uninstalling the app or clearing browser/app storage permanently deletes this local data.</p>
+        </section>
+
+        <section class="card">
+          <h2>2. My Trips &amp; Local Reminders</h2>
+          <p>
+            Flights and itineraries you record in My Trips remain strictly on your device. The app never accesses your email, calendar, or contacts, and you can edit or delete any entry at any time.
+          </p>
+          <p>
+            Mileage expiry alerts, pre-trip reminders, and new mileage offer notifications are opt-in and stored locally on your device without background tracking.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>3. No Account Credentials Ever Requested</h2>
+          <p>
+            The app never asks for airline, loyalty programme, bank, or credit card passwords and never logs into external accounts on your behalf. Please do not enter names, account numbers, or personal details in data error reports.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>4. Bundled Offline Map &amp; No GPS Tracking</h2>
+          <p>
+            The world basemap and major city labels are bundled directly inside the app (derived from Public Domain Natural Earth data). Rendering the map makes zero external tile requests, and the app does not request or track your live GPS location.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>5. Affiliate Links &amp; Advertising</h2>
+          <p>
+            Some external links in Miles Guide and My Trips may be commercial affiliate links (clearly disclosed on the page). When you tap a link to open a third-party bank, airline, or travel provider site, this app transmits none of your personal data to that partner; external websites are governed independently by their own privacy policies.
+          </p>
+          <p>
+            Advertising is disabled by default in the current build. If banner ads are enabled on non-map pages in a future update, the app will strictly comply with Apple App Tracking Transparency (ATT) and Google Play Data Safety requirements.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>6. Data Sources, Trademarks &amp; Open Source</h2>
+          <p>
+            Alliance operating carriers are compiled by this app. Nonstop route pairs, airport directory, and city translations draw in part on WhatFliesWhere and GeoNames (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>); US domestic route supplements come from US DOT BTS (Public Domain).
+          </p>
+          <p>
+            MileMinister is an independent third-party informational tool and is not affiliated with, sponsored by, or endorsed by any airline, alliance, loyalty programme, or issuing bank. All trademarks belong to their respective owners. Credit card and mileage content is for reference only and does not constitute financial advice.
+          </p>
+          <p>
+            Open-source libraries: MapLibre GL JS (BSD-3-Clause), React / React DOM / TanStack Query / Recharts / Zod (MIT), Drizzle ORM (Apache-2.0), topojson-client / world-atlas (ISC).
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>7. Contact Us</h2>
+          <p>
+            If you have questions about this Privacy Policy or data accuracy, please visit our <a href="./index.html">Support Page</a> or contact the developer via GitHub Issues.
+          </p>
+        </section>
+      </article>
+
+      <footer>
+        <span>© 2026 環球總里 · MileMinister</span>
+        <a href="./index.html">支援頁 Support</a>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var zh = document.getElementById("policy-zh");
+        var en = document.getElementById("policy-en");
+        var btnZh = document.getElementById("btn-zh");
+        var btnEn = document.getElementById("btn-en");
+        function setLang(lang) {
+          var isEn = lang === "en";
+          zh.hidden = isEn;
+          en.hidden = !isEn;
+          btnZh.setAttribute("aria-pressed", String(!isEn));
+          btnEn.setAttribute("aria-pressed", String(isEn));
+          document.documentElement.lang = isEn ? "en" : "zh-HK";
+        }
+        btnZh.addEventListener("click", function () { setLang("zh"); });
+        btnEn.addEventListener("click", function () { setLang("en"); });
+        if (window.location.hash === "#en" || (navigator.language && !navigator.language.toLowerCase().startsWith("zh"))) {
+          setLang("en");
+        }
+      })();
+    </script>
+  </body>
+</html>

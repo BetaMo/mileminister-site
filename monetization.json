@@ -1,0 +1,102 @@
+{
+  "updatedOn": "2026-12-25",
+  "creditCardAffiliates": {},
+  "travelPartners": [
+    {
+      "id": "partner-esim-global",
+      "category": "esim",
+      "regions": [
+        "ALL"
+      ],
+      "title": "旅遊上網 eSIM",
+      "subtitle": "出發前即買即用全球數據，免換實體 SIM 卡",
+      "url": "https://www.airalo.com/",
+      "isAffiliate": false,
+      "enabled": true
+    },
+    {
+      "id": "partner-insurance-hk",
+      "category": "insurance",
+      "regions": [
+        "HK"
+      ],
+      "title": "旅遊保險比較",
+      "subtitle": "保障航班延誤、行李遺失及海外醫療",
+      "url": "https://www.moneyhero.com.hk/zh/travel-insurance",
+      "isAffiliate": false,
+      "enabled": true
+    },
+    {
+      "id": "partner-insurance-tw",
+      "category": "insurance",
+      "regions": [
+        "TW"
+      ],
+      "title": "旅遊保險比較",
+      "subtitle": "保障航班延誤、行李遺失及海外醫療",
+      "url": "https://www.money101.com.tw/",
+      "isAffiliate": false,
+      "enabled": true
+    },
+    {
+      "id": "partner-insurance-global",
+      "category": "insurance",
+      "regions": [
+        "SG",
+        "US"
+      ],
+      "title": "旅遊保險比較",
+      "subtitle": "保障航班延誤、行李遺失及海外醫療",
+      "url": "https://www.worldnomads.com/",
+      "isAffiliate": false,
+      "enabled": true
+    },
+    {
+      "id": "partner-hotel-miles",
+      "category": "hotel",
+      "regions": [
+        "ALL"
+      ],
+      "title": "酒店預訂儲里數",
+      "subtitle": "比價訂房並留意信用卡或夥伴里數疊加",
+      "url": "https://www.agoda.com/",
+      "isAffiliate": false,
+      "enabled": true
+    },
+    {
+      "id": "partner-lounge-pass",
+      "category": "lounge",
+      "regions": [
+        "ALL"
+      ],
+      "title": "機場貴賓室指南",
+      "subtitle": "查閱全球機場貴賓室位置及通行方案",
+      "url": "https://www.prioritypass.com/",
+      "isAffiliate": false,
+      "enabled": true
+    }
+  ],
+  "pro": {
+    "iapEnabled": false,
+    "freeSavedRtwLimit": 5,
+    "proSavedRtwLimit": 50,
+    "productIds": {
+      "monthly": "com.betamo.mileminister.pro.monthly",
+      "yearly": "com.betamo.mileminister.pro.yearly",
+      "lifetime": "com.betamo.mileminister.pro.lifetime"
+    }
+  },
+  "ads": {
+    "enabled": false,
+    "testMode": true,
+    "bannerUnitIds": {
+      "ios": "",
+      "android": ""
+    },
+    "placements": {
+      "mileageGuide": true,
+      "myTrips": true,
+      "expiry": false
+    }
+  }
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#11213a" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>環球總里 MileMinister — 航線地圖與里數攻略</title>
+    <style>
+      :root {
+        --bg: #edf1f6;
+        --surface: #ffffff;
+        --text: #0d1526;
+        --dim: #45536a;
+        --border: #d0dae6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1120;
+          --surface: #131e33;
+          --text: #f2f5fa;
+          --dim: #aeb9cb;
+          --border: #273752;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      .hero {
+        text-align: center;
+        padding-bottom: 24px;
+      }
+      .hero img {
+        width: 96px;
+        height: 96px;
+        border-radius: 22%;
+        box-shadow: 0 12px 28px rgba(13, 21, 38, 0.3);
+      }
+      .hero h1 {
+        margin: 16px 0 4px;
+        font-size: 1.75rem;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--dim);
+        font-size: 0.98rem;
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        margin-top: 24px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px 20px;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+      }
+      .card p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--dim);
+      }
+      .support {
+        margin-top: 24px;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: var(--surface);
+      }
+      .btn-primary {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
+      footer {
+        margin-top: 36px;
+        text-align: center;
+        font-size: 0.84rem;
+        color: var(--dim);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <img src="./icon-192.png" alt="環球總里 MileMinister" width="96" height="96" />
+        <h1>環球總里 · MileMinister</h1>
+        <p>航線地圖與里數攻略 · Route Map &amp; Miles Guide</p>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>離線環球航線地圖</h2>
+          <p>內置全球底圖與三大航空聯盟（寰宇一家、星空聯盟、天合聯盟）直航及轉機路線，離線亦可流暢查閱。</p>
+        </div>
+        <div class="card">
+          <h2>47 個里程計劃比較與環球票驗證</h2>
+          <p>一鍵比較不同計劃點對點兌換里數，內置寰宇一家及星空聯盟環球票規則驗證與路徑儲存功能。</p>
+        </div>
+        <div class="card">
+          <h2>里數攻略與轉換計算機</h2>
+          <p>整理各銀行信用卡活動、迎新優惠、里程計劃活動、新聞及積分換里數雙向計算機。</p>
+        </div>
+        <div class="card">
+          <h2>100% 本地私隱保護</h2>
+          <p>我的里數、我的行程與已儲存路徑全數存於你的裝置，免登入、絕不索取航空公司或銀行密碼。</p>
+        </div>
+      </section>
+
+      <section class="card support">
+        <h2>技術支援與錯誤回報 · Support</h2>
+        <p>
+          如發現航線營運公司、里數表或信用卡條款有任何更新需要，歡迎於 App 內使用「回報錯誤」功能複製報告，或透過 GitHub 專案聯絡我們。
+        </p>
+        <div class="links">
+          <a class="btn btn-primary" href="./privacy.html">隱私政策 / Privacy Policy</a>
+          <a class="btn" href="https://github.com/BetaMo/mileminister-site/issues" target="_blank" rel="noopener noreferrer">回報問題 / Support Issues ↗</a>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 環球總里 · MileMinister — Independent Travel &amp; Miles Reference Tool
+      </footer>
+    </main>
+  </body>
+</html>
