@@ -1,156 +1,128 @@
 <!doctype html>
-<html lang="zh-HK">
+<html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-visual" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#11213a" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
-    <title>環球總里 MileMinister — 航線地圖與里數攻略</title>
+    <link rel="icon" type="image/png" href="./favicon-75fc6wga.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon-ctk83atn.png" />
+    <link rel="manifest" href="./manifest-g4tdcv6r.webmanifest" />
+    <title>環球總里 - 航線地圖與里數攻略</title>
+    <!-- Boot loading screen: shown from the first paint, before the
+         app bundle runs, and replaced by the app's own loading
+         screen (same look) once React mounts — so opening the app
+         never flashes a blank or half-loaded home page. Colours
+         follow the saved 外觀 choice when there is one, otherwise
+         the system light/dark setting. -->
+    <script>
+      try {
+        var savedTheme = window.localStorage.getItem("mileage-app-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {}
+      // Boot splash language: the saved interface language, else the
+      // system language, else 繁體中文（香港） — same rule as the app.
+      try {
+        var bootLangs = ["en", "zh-HK", "zh-TW", "zh-CN", "ja", "ko", "es", "de"];
+        var bootLang = window.localStorage.getItem("mileage-app-language");
+        if (bootLangs.indexOf(bootLang) < 0) {
+          bootLang = "zh-HK";
+          var prefs = navigator.languages || [navigator.language || ""];
+          for (var i = 0; i < prefs.length; i++) {
+            var tag = String(prefs[i]).toLowerCase();
+            var base = tag.split("-")[0];
+            if (tag === "zh-hk" || tag === "zh-mo") { bootLang = "zh-HK"; break; }
+            if (tag === "zh-tw" || tag.indexOf("zh-hant") === 0) { bootLang = "zh-TW"; break; }
+            if (base === "zh") { bootLang = "zh-CN"; break; }
+            if (bootLangs.indexOf(base) >= 0) { bootLang = base; break; }
+          }
+        }
+        document.documentElement.lang = bootLang;
+        window.__bootLang = bootLang;
+      } catch (e) {}
+    </script>
     <style>
-      :root {
-        --bg: #edf1f6;
-        --surface: #ffffff;
-        --text: #0d1526;
-        --dim: #45536a;
-        --border: #d0dae6;
+      /* No pull-to-refresh, even before the app bundle loads. */
+      html, body { overscroll-behavior: none; }
+      html { background: #edf1f6; }
+      #boot-splash {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 14px;
+        background: #edf1f6; color: #0d1526; text-align: center;
+        font-family: system-ui, sans-serif; padding: 0 24px;
+      }
+      #boot-splash .mark {
+        width: 80px; height: 80px; border-radius: 22%; overflow: hidden;
+        box-shadow: 0 10px 26px rgba(13, 21, 38, 0.28);
+        display: block; object-fit: cover;
+      }
+      #boot-splash .name { font-size: 22px; font-weight: 900; margin: 0; }
+      #boot-splash .tagline { font-size: 13px; font-weight: 600; color: #45536a; margin: -8px 0 0; }
+      #boot-splash .spinner {
+        width: 24px; height: 24px; border-radius: 50%;
+        border: 2px solid #bcc9d8; border-top-color: #0d1526;
+        animation: boot-spin 0.8s linear infinite;
+      }
+      #boot-splash .hint { font-size: 14px; color: #45536a; margin: 0; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-splash .spinner { animation: none; }
       }
       @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0a1120;
-          --surface: #131e33;
-          --text: #f2f5fa;
-          --dim: #aeb9cb;
-          --border: #273752;
-        }
+        html { background: #0a1120; }
+        #boot-splash { background: #0a1120; color: #f2f5fa; }
+        #boot-splash .tagline { color: #b3bfd2; }
+        #boot-splash .spinner { border-color: #3a4f6e; border-top-color: #f2f5fa; }
+        #boot-splash .hint { color: #b3bfd2; }
       }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Segoe UI", system-ui, sans-serif;
-        line-height: 1.65;
-      }
-      main {
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 40px 20px 64px;
-      }
-      .hero {
-        text-align: center;
-        padding-bottom: 24px;
-      }
-      .hero img {
-        width: 96px;
-        height: 96px;
-        border-radius: 22%;
-        box-shadow: 0 12px 28px rgba(13, 21, 38, 0.3);
-      }
-      .hero h1 {
-        margin: 16px 0 4px;
-        font-size: 1.75rem;
-      }
-      .hero p {
-        margin: 0;
-        color: var(--dim);
-        font-size: 0.98rem;
-      }
-      .grid {
-        display: grid;
-        gap: 14px;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        margin-top: 24px;
-      }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 18px 20px;
-      }
-      .card h2 {
-        margin: 0 0 8px;
-        font-size: 1rem;
-      }
-      .card p {
-        margin: 0;
-        font-size: 0.9rem;
-        color: var(--dim);
-      }
-      .support {
-        margin-top: 24px;
-      }
-      .links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 14px;
-      }
-      .btn {
-        display: inline-block;
-        padding: 10px 18px;
-        border-radius: 999px;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 0.9rem;
-        border: 1px solid var(--border);
-        color: var(--text);
-        background: var(--surface);
-      }
-      .btn-primary {
-        background: var(--text);
-        color: var(--bg);
-        border-color: var(--text);
-      }
-      footer {
-        margin-top: 36px;
-        text-align: center;
-        font-size: 0.84rem;
-        color: var(--dim);
-      }
+      html[data-theme="light"] { background: #edf1f6; }
+      html[data-theme="light"] #boot-splash { background: #edf1f6; color: #0d1526; }
+      html[data-theme="light"] #boot-splash .tagline { color: #45536a; }
+      html[data-theme="light"] #boot-splash .spinner { border-color: #bcc9d8; border-top-color: #0d1526; }
+      html[data-theme="light"] #boot-splash .hint { color: #45536a; }
+      html[data-theme="dark"] { background: #0a1120; }
+      html[data-theme="dark"] #boot-splash { background: #0a1120; color: #f2f5fa; }
+      html[data-theme="dark"] #boot-splash .tagline { color: #b3bfd2; }
+      html[data-theme="dark"] #boot-splash .spinner { border-color: #3a4f6e; border-top-color: #f2f5fa; }
+      html[data-theme="dark"] #boot-splash .hint { color: #b3bfd2; }
     </style>
-  </head>
+    
+  <link rel="stylesheet" crossorigin href="./chunk-9m7e534h.css"><script type="module" crossorigin src="./chunk-gas6hy65.js"></script></head>
   <body>
-    <main>
-      <section class="hero">
-        <img src="./icon-192.png" alt="環球總里 MileMinister" width="96" height="96" />
-        <h1>環球總里 · MileMinister</h1>
-        <p>航線地圖與里數攻略 · Route Map &amp; Miles Guide</p>
-      </section>
-
-      <section class="grid">
-        <div class="card">
-          <h2>離線環球航線地圖</h2>
-          <p>內置全球底圖與三大航空聯盟（寰宇一家、星空聯盟、天合聯盟）直航及轉機路線，離線亦可流暢查閱。</p>
-        </div>
-        <div class="card">
-          <h2>47 個里程計劃比較與環球票驗證</h2>
-          <p>一鍵比較不同計劃點對點兌換里數，內置寰宇一家及星空聯盟環球票規則驗證與路徑儲存功能。</p>
-        </div>
-        <div class="card">
-          <h2>里數攻略與轉換計算機</h2>
-          <p>整理各銀行信用卡活動、迎新優惠、里程計劃活動、新聞及積分換里數雙向計算機。</p>
-        </div>
-        <div class="card">
-          <h2>100% 本地私隱保護</h2>
-          <p>我的里數、我的行程與已儲存路徑全數存於你的裝置，免登入、絕不索取航空公司或銀行密碼。</p>
-        </div>
-      </section>
-
-      <section class="card support">
-        <h2>技術支援與錯誤回報 · Support</h2>
-        <p>
-          如發現航線營運公司、里數表或信用卡條款有任何更新需要，歡迎於 App 內使用「回報錯誤」功能複製報告，或透過 GitHub 專案聯絡我們。
-        </p>
-        <div class="links">
-          <a class="btn btn-primary" href="./privacy.html">隱私政策 / Privacy Policy</a>
-          <a class="btn" href="https://github.com/BetaMo/mileminister-site/issues" target="_blank" rel="noopener noreferrer">回報問題 / Support Issues ↗</a>
-        </div>
-      </section>
-
-      <footer>
-        © 2026 環球總里 · MileMinister — Independent Travel &amp; Miles Reference Tool
-      </footer>
-    </main>
+    <div
+      data-generated-space-root=""
+    >
+      <div id="boot-splash" role="status" aria-label="載入中">
+        <img class="mark" src="./icon-192-4z9am0wb.png" alt="" aria-hidden="true" width="80" height="80" />
+        <p class="name">環球總里</p>
+        <p class="tagline">航線地圖與里數攻略</p>
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="hint">載入地圖同航線數據中…</p>
+      </div>
+      <script>
+        try {
+          var bootText = {
+            "en": ["MileMinister", "Route Map & Miles Guide", "Loading map and route data…", "Loading"],
+            "zh-HK": ["環球總里", "航線地圖與里數攻略", "載入地圖同航線數據中…", "載入中"],
+            "zh-TW": ["環球總哩", "航線地圖與哩數攻略", "載入地圖與航線資料中…", "載入中"],
+            "zh-CN": ["环球总里", "航线地图与里数攻略", "正在加载地图和航线数据…", "加载中"],
+            "ja": ["MileMinister", "路線図＆マイル攻略", "地図と路線データを読み込み中…", "読み込み中"],
+            "ko": ["MileMinister", "노선도 & 마일리지 공략", "지도와 노선 데이터를 불러오는 중…", "불러오는 중"],
+            "es": ["MileMinister", "Mapa de Rutas y Guía de Millas", "Cargando el mapa y los datos de rutas…", "Cargando"],
+            "de": ["MileMinister", "Streckenkarte & Meilen-Guide", "Karte und Streckendaten werden geladen…", "Wird geladen"]
+          }[window.__bootLang || "zh-HK"];
+          if (bootText) {
+            var splash = document.getElementById("boot-splash");
+            splash.querySelector(".name").textContent = bootText[0];
+            splash.querySelector(".tagline").textContent = bootText[1];
+            splash.querySelector(".hint").textContent = bootText[2];
+            splash.setAttribute("aria-label", bootText[3]);
+            document.title = bootText[0] + " - " + bootText[1];
+          }
+        } catch (e) {}
+      </script>
+    </div>
   </body>
 </html>
