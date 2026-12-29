@@ -1,0 +1,57 @@
+name: Refresh Flight Deals & Offers (00:30 & 12:30 HKT)
+
+on:
+  schedule:
+    # 00:30 HKT = 16:30 UTC, 12:30 HKT = 04:30 UTC
+    - cron: "30 4,16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+        with:
+          ref: site-init
+
+      - name: Prune expired deals & offers and refresh timestamps
+        run: |
+          node -e '
+            const fs = require("fs");
+            const now = new Date();
+            const hkt = new Date(now.getTime() + 8 * 3600 * 1000);
+            const today = hkt.toISOString().slice(0, 10);
+            const hktIso = hkt.toISOString().replace("Z", "+08:00");
+
+            if (fs.existsSync("flight-deals.json")) {
+              const fd = JSON.parse(fs.readFileSync("flight-deals.json", "utf8"));
+              if (Array.isArray(fd.deals)) {
+                fd.deals = fd.deals.filter((d) => !d.validUntil || d.validUntil >= today);
+              }
+              fd.updatedAt = hktIso;
+              fs.writeFileSync("flight-deals.json", JSON.stringify(fd, null, 2) + "\n");
+            }
+
+            if (fs.existsSync("offers.json")) {
+              const of = JSON.parse(fs.readFileSync("offers.json", "utf8"));
+              if (Array.isArray(of.offers)) {
+                of.offers = of.offers.filter((o) => !o.endsOn || o.endsOn >= today);
+              }
+              of.checkedOn = today;
+              fs.writeFileSync("offers.json", JSON.stringify(of, null, 2) + "\n");
+            }
+          '
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flight-deals.json offers.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-refresh flight-deals.json & offers.json (HKT 12h schedule)"
+            git push origin site-init
+          fi
