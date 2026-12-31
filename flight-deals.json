@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:19:56.809+08:00",
+  "updatedAt": "2027-01-01T01:10:46.574+08:00",
   "deals": [
     {
       "id": "hk-sq-biz-2027",
@@ -123,25 +123,6 @@
       "travelPeriod": "2027-01-19 – 2027-04-19",
       "enTravelPeriod": "19 Jan – 19 Apr 2027",
       "url": "https://www.singaporeair.com/en_UK/sg/plan-travel/local-promotions/offers/"
-    },
-    {
-      "id": "tw-cx-hkg-2026",
-      "region": "TW",
-      "airline": "國泰航空",
-      "enAirline": "Cathay Pacific",
-      "iata": "CX",
-      "title": "台灣出發飛香港限時機票優惠",
-      "enTitle": "Taiwan to Hong Kong Flight Offers",
-      "route": "台灣 TPE／KHH ⇄ 香港 HKG",
-      "enRoute": "Taiwan ⇄ Hong Kong (HKG)",
-      "priceHighlight": "經濟／特選／商務特惠",
-      "enPriceHighlight": "Economy / PE / Business",
-      "summary": "國泰台灣官網飛香港優惠，適用經濟、特選經濟及商務艙，出發期至 2027 年 3 月 31 日。",
-      "enSummary": "Cathay Pacific Taiwan official offers to Hong Kong for travel through 31 Mar 2027.",
-      "validUntil": "2026-12-31",
-      "travelPeriod": "2026-10-07 – 2027-03-31",
-      "enTravelPeriod": "7 Oct 2026 – 31 Mar 2027",
-      "url": "https://flights.cathaypacific.com/en_TW/offers/hong-kong-flight-offer.html"
     },
     {
       "id": "tw-br-deals-2027",
